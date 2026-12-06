@@ -1,16 +1,97 @@
-# React + Vite
+# Property Restoration Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web application designed to manage property restoration operations, including customers, properties, technicians, repair requests, and work orders.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dashboard:** Overview of customers, properties, technicians, and work orders.
+- **Customer Management:** Add, view, update, and delete customers.
+- **Property Management:** Manage properties and associate them with customers.
+- **Technician Management:** Manage technician details and availability.
+- **Repair Request Management:** Create requests and track damage type, priority, and status.
+- **Work Order Management:** Assign technicians and track restoration progress.
+- **Reports & Analytics:** View repair request and work order statistics.
 
-## React Compiler
+## Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React.js, JavaScript, Vite, Axios, React Router DOM
+- **Backend:** C#, ASP.NET Core Web API, .NET 10
+- **Database:** SQL Server
+- **ORM:** Entity Framework Core
+- **API Testing:** Swagger / OpenAPI
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+PropertyRestorationSystem/
+├── frontend/
+│   └── src/
+│       ├── components/
+│       ├── layouts/
+│       ├── pages/
+│       ├── services/
+│       └── App.jsx
+│
+└── ProjectRestorationAPI/
+    ├── Controllers/
+    ├── Data/
+    ├── Models/
+    ├── Migrations/
+    └── Program.cs
+```
+
+## Setup Instructions
+
+### Backend
+
+```bash
+cd ProjectRestorationAPI
+dotnet restore
+dotnet ef database update
+dotnet run
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend: `http://localhost:5173`
+
+Swagger: `https://localhost:7214/swagger/index.html`
+
+*Update the database connection string and API URL according to your local configuration.*
+
+## Database Entities
+
+- Customer
+- Property
+- Technician
+- RepairRequest
+- WorkOrder
+
+## Key Concepts Implemented
+
+- RESTful API development
+- CRUD operations
+- Entity Framework Core
+- SQL Server integration
+- Database relationships
+- React Hooks
+- Axios API integration
+- React Router
+- CORS configuration
+
+## Future Enhancements
+
+- User authentication and authorization
+- Image uploads
+- Advanced reports and charts
+- Search and pagination
+
+## Author
+
+Developed as a full-stack project using React.js, ASP.NET Core Web API, and SQL Server.
